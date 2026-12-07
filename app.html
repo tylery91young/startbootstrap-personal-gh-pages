@@ -7,45 +7,63 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root {
-    --navy: #0f1f38;
-    --gold: #c9a227;
-    --bg: #f4f6fa;
+    --ink: #14161c;
+    --gold: #d4af37;
+    --gold-light: #f3e3a6;
+    --gold-dark: #a8841f;
+    --bg: #f7f5ef;
     --card: #ffffff;
-    --muted: #5d6b82;
-    --cons: #6b8fbf;
-    --mod: #0f1f38;
-    --agg: #c9a227;
+    --muted: #6b6f7a;
+    --red: #b3261e;
+    --green: #1f8a4c;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--navy); }
-  header { background: var(--navy); color: #fff; padding: 22px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  header h1 { margin: 0; font-size: 1.5em; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--ink); color: #fff; padding: 22px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 4px solid var(--gold); }
+  header h1 { margin: 0; font-size: 1.5em; letter-spacing: .02em; }
   header h1 span { color: var(--gold); }
   header nav a { color: #fff; margin-left: 18px; text-decoration: none; font-weight: 600; }
   header nav a:hover { color: var(--gold); }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 340px 1fr; gap: 24px; }
-  .card { background: var(--card); border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(15,31,56,.08); }
-  h2 { margin-top: 0; font-size: 1.1em; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 350px 1fr; gap: 24px; }
+  .card { background: var(--card); border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(20,22,28,.08); }
+  .card + .card { margin-top: 20px; }
+  h2 { margin-top: 0; font-size: 1em; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-dark); border-bottom: 2px solid var(--gold-light); padding-bottom: 8px; }
+  h3 { font-size: .85em; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-dark); margin: 22px 0 12px; }
   .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .presets button { flex: 1; border: 1px solid var(--navy); background: #fff; color: var(--navy); padding: 8px 6px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .85em; }
-  .presets button:hover, .presets button.active { background: var(--navy); color: #fff; }
-  .field { margin-bottom: 16px; }
-  .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: .92em; margin-bottom: 6px; }
-  .field label output { color: var(--gold); font-weight: 700; }
-  input[type=range] { width: 100%; accent-color: var(--navy); }
+  .presets button { flex: 1; border: 1px solid var(--gold); background: #fff; color: var(--ink); padding: 8px 6px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .85em; }
+  .presets button:hover, .presets button.active { background: var(--gold); color: var(--ink); }
+  .field { margin-bottom: 15px; }
+  .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: .9em; margin-bottom: 6px; }
+  .field label output { color: var(--gold-dark); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--gold); }
+  input[type=checkbox] { accent-color: var(--gold); width: 16px; height: 16px; }
+  .seg { display: flex; border: 1px solid var(--gold); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+  .seg button { flex: 1; background: #fff; border: 0; padding: 9px; font-weight: 600; cursor: pointer; color: var(--ink); }
+  .seg button.active { background: var(--gold); }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9em; margin-bottom: 12px; }
+  .crash-opts { display: none; }
+  .crash-opts.show { display: block; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-  .stat { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 4px 16px rgba(15,31,56,.08); border-top: 4px solid var(--gold); }
-  .stat .label { font-size: .78em; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .stat .value { font-size: 1.45em; font-weight: 700; margin-top: 4px; }
-  .stat .sub { font-size: .8em; color: var(--muted); }
+  .stat { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 4px 16px rgba(20,22,28,.08); border-top: 4px solid var(--gold); }
+  .stat .label { font-size: .75em; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .stat .value { font-size: 1.4em; font-weight: 700; margin-top: 4px; }
+  .stat .sub { font-size: .78em; color: var(--muted); }
   .toggle { display: flex; align-items: center; gap: 8px; font-size: .9em; color: var(--muted); margin-bottom: 10px; }
   .chart-box { position: relative; height: 380px; }
+  .tax-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tax-box { border: 2px solid var(--gold-light); border-radius: 12px; padding: 16px; }
+  .tax-box.winner { border-color: var(--gold); background: #fffbea; }
+  .tax-box .name { font-weight: 700; margin-bottom: 6px; }
+  .tax-box .big { font-size: 1.5em; font-weight: 700; }
+  .tax-box .small { font-size: .82em; color: var(--muted); }
+  .badge { display: inline-block; background: var(--gold); color: var(--ink); font-size: .7em; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 6px; vertical-align: middle; }
+  .verdict { margin-top: 14px; font-size: .92em; }
   .goal { margin-top: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .goal input { padding: 8px; border: 1px solid #c8d0dc; border-radius: 8px; width: 160px; font-size: 1em; }
+  .goal input { padding: 8px; border: 1px solid var(--gold); border-radius: 8px; width: 160px; font-size: 1em; }
   .goal .answer { font-weight: 700; }
-  .ok { color: #1f8a4c; } .warn { color: #b3261e; }
+  .ok { color: var(--green); } .warn { color: var(--red); }
   .note { font-size: .78em; color: var(--muted); margin-top: 14px; }
-  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 950px) { .wrap { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } .tax-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -74,15 +92,30 @@
     <div class="field"><label>Annual raise in contributions <output id="raiseOut"></output></label><input type="range" id="raise" min="0" max="6" step="0.5" value="2"></div>
     <div class="field"><label>Inflation <output id="infOut"></output></label><input type="range" id="inf" min="0" max="6" step="0.25" value="2.5"></div>
     <div class="field"><label>Withdrawal rate in retirement <output id="wdOut"></output></label><input type="range" id="wd" min="2" max="7" step="0.25" value="4"></div>
+
+    <h3>Account Type &amp; Taxes</h3>
+    <div class="seg" id="acctSeg">
+      <button data-acct="trad" class="active">Traditional 401(k)</button>
+      <button data-acct="roth">Roth</button>
+    </div>
+    <div class="field"><label>Tax rate today <output id="taxNowOut"></output></label><input type="range" id="taxNow" min="10" max="40" step="1" value="22"></div>
+    <div class="field"><label>Tax rate in retirement <output id="taxRetOut"></output></label><input type="range" id="taxRet" min="10" max="40" step="1" value="22"></div>
+
+    <h3>Stress Test</h3>
+    <label class="check"><input type="checkbox" id="crashOn"> Simulate a market crash</label>
+    <div class="crash-opts" id="crashOpts">
+      <div class="field"><label>Crash at age <output id="crashAgeOut"></output></label><input type="range" id="crashAge" min="18" max="100" value="64"></div>
+      <div class="field"><label>Market drop <output id="crashDropOut"></output></label><input type="range" id="crashDrop" min="10" max="55" step="5" value="35"></div>
+    </div>
   </div>
 
   <!-- Results -->
   <div>
     <div class="stats">
       <div class="stat"><div class="label">Nest egg (moderate)</div><div class="value" id="sNest">–</div><div class="sub" id="sNestReal"></div></div>
-      <div class="stat"><div class="label">Monthly retirement income</div><div class="value" id="sIncome">–</div><div class="sub">in today's dollars</div></div>
+      <div class="stat"><div class="label">After-tax monthly income</div><div class="value" id="sIncome">–</div><div class="sub">in today's dollars</div></div>
       <div class="stat"><div class="label">Total you contribute</div><div class="value" id="sContrib">–</div><div class="sub" id="sGrowth"></div></div>
-      <div class="stat"><div class="label">Money lasts until</div><div class="value" id="sLasts">–</div><div class="sub">moderate scenario</div></div>
+      <div class="stat"><div class="label">Money lasts until</div><div class="value" id="sLasts">–</div><div class="sub" id="sLastsSub">moderate scenario</div></div>
     </div>
 
     <div class="card">
@@ -96,37 +129,61 @@
         at retirement.
         <span class="answer" id="goalAnswer"></span>
       </div>
-      <p class="note">Scenarios: conservative 5%, moderate 7%, aggressive 9% average annual return. Projections are illustrative only and are not investment advice.</p>
+    </div>
+
+    <div class="card">
+      <h2>Roth vs. Traditional 401(k)</h2>
+      <p class="small" style="margin-top:0;color:var(--muted);font-size:.85em">Same paycheck cost for both: a Traditional contribution is pre-tax, so the Roth version is shrunk by today's tax rate. Traditional withdrawals are taxed in retirement; Roth withdrawals are tax-free.</p>
+      <div class="tax-grid">
+        <div class="tax-box" id="boxTrad">
+          <div class="name">Traditional 401(k)<span class="badge" id="badgeTrad">Better</span></div>
+          <div class="big" id="tradIncome">–</div>
+          <div class="small">after-tax monthly income (today's dollars)</div>
+          <div class="small" id="tradDetail"></div>
+        </div>
+        <div class="tax-box" id="boxRoth">
+          <div class="name">Roth<span class="badge" id="badgeRoth">Better</span></div>
+          <div class="big" id="rothIncome">–</div>
+          <div class="small">after-tax monthly income (today's dollars)</div>
+          <div class="small" id="rothDetail"></div>
+        </div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <p class="note">Scenarios: conservative 5%, moderate 7%, aggressive 9% average annual return. Simplified model that ignores contribution limits, employer match and RMDs. Projections are illustrative only and are not investment advice.</p>
     </div>
   </div>
 </div>
 
 <script>
   const RATES = { Conservative: 0.05, Moderate: 0.07, Aggressive: 0.09 };
-  const COLORS = { Conservative: '#6b8fbf', Moderate: '#0f1f38', Aggressive: '#c9a227' };
+  const COLORS = { Conservative: '#9aa3b2', Moderate: '#d4af37', Aggressive: '#14161c' };
   const PRESETS = {
-    grad: { age: 22, ret: 65, sav: 5000,   con: 400,  raise: 3 },
-    mid:  { age: 38, ret: 65, sav: 250000, con: 1500, raise: 2 },
-    late: { age: 50, ret: 67, sav: 120000, con: 2500, raise: 1 }
+    grad: { age: 22, ret: 65, sav: 5000,   con: 400,  raise: 3, taxNow: 12, taxRet: 22 },
+    mid:  { age: 38, ret: 65, sav: 250000, con: 1500, raise: 2, taxNow: 24, taxRet: 22 },
+    late: { age: 50, ret: 67, sav: 120000, con: 2500, raise: 1, taxNow: 32, taxRet: 24 }
   };
-  const ids = ['age','ret','sav','con','raise','inf','wd'];
+  const ids = ['age','ret','sav','con','raise','inf','wd','taxNow','taxRet','crashAge','crashDrop'];
   const el = id => document.getElementById(id);
   const money = n => n >= 1e6 ? '$' + (n/1e6).toFixed(2) + 'M' : '$' + Math.round(n).toLocaleString();
+  let acct = 'trad';
 
   function inputs() {
     const v = {};
     ids.forEach(id => v[id] = parseFloat(el(id).value));
     if (v.ret <= v.age) v.ret = v.age + 1;
+    v.crashOn = el('crashOn').checked;
     return v;
   }
 
-  // Grow savings month by month until retirement, then draw down to age 100
+  // Grow savings month by month until retirement, then draw down to age 100.
+  // If the crash is on, the portfolio drops once at the start of the crash age.
   function project(v, rate) {
     const r = rate / 12, wdRate = v.wd / 100;
     let bal = v.sav, contrib = v.con, total = v.sav;
     const points = [], ages = [];
     let nestEgg = 0, withdrawal = 0, lastsTo = null;
     for (let age = v.age; age <= 100; age++) {
+      if (v.crashOn && age === v.crashAge) bal *= 1 - v.crashDrop / 100;
       points.push(bal); ages.push(age);
       if (age === v.ret) { nestEgg = bal; withdrawal = bal * wdRate / 12; }
       for (let m = 0; m < 12; m++) {
@@ -134,18 +191,29 @@
         else { bal = bal * (1 + r) - withdrawal; }
       }
       if (age < v.ret) contrib *= 1 + v.raise / 100;
-      else withdrawal *= 1 + v.inf / 100; // income keeps pace with inflation
+      else withdrawal *= 1 + v.inf / 100;
       if (bal <= 0 && lastsTo === null) { lastsTo = age + 1; bal = 0; }
     }
     return { points, ages, nestEgg, total, lastsTo };
   }
 
-  // Monthly contribution needed to hit a goal (binary search)
+  // Roth money goes in after tax, so the same paycheck (and the same starting balance) buys less: shrink both by today's tax rate
+  const forAccount = (v, type) => type === 'roth'
+    ? { ...v, con: v.con * (1 - v.taxNow / 100), sav: v.sav * (1 - v.taxNow / 100) } : v;
+
+  // After-tax monthly income in today's dollars
+  function afterTaxIncome(v, type) {
+    const p = project(forAccount(v, type), RATES.Moderate);
+    const real = p.nestEgg / Math.pow(1 + v.inf/100, v.ret - v.age);
+    const gross = real * v.wd / 100 / 12;
+    return { p, income: type === 'roth' ? gross : gross * (1 - v.taxRet / 100) };
+  }
+
   function solveContribution(v, goal) {
     let lo = 0, hi = 100000;
     for (let i = 0; i < 60; i++) {
       const mid = (lo + hi) / 2;
-      const p = project({ ...v, con: mid }, RATES.Moderate);
+      const p = project(forAccount({ ...v, con: mid }, acct), RATES.Moderate);
       p.nestEgg < goal ? lo = mid : hi = mid;
     }
     return hi;
@@ -154,37 +222,57 @@
   let chart;
   function update() {
     const v = inputs();
+    el('crashAge').min = v.age;
     el('ageOut').value = v.age; el('retOut').value = v.ret;
     el('savOut').value = money(v.sav); el('conOut').value = money(v.con) + '/mo';
     el('raiseOut').value = v.raise + '%'; el('infOut').value = v.inf + '%'; el('wdOut').value = v.wd + '%';
+    el('taxNowOut').value = v.taxNow + '%'; el('taxRetOut').value = v.taxRet + '%';
+    el('crashAgeOut').value = v.crashAge; el('crashDropOut').value = '-' + v.crashDrop + '%';
+    el('crashOpts').classList.toggle('show', v.crashOn);
 
     const real = el('real').checked;
     const deflate = (val, age) => real ? val / Math.pow(1 + v.inf/100, age - v.age) : val;
-    const yrs = v.ret - v.age;
+    const av = forAccount(v, acct);
     const results = {};
-    for (const name in RATES) results[name] = project(v, RATES[name]);
+    for (const name in RATES) results[name] = project(av, RATES[name]);
 
+    // Top stats follow the selected account type
     const mod = results.Moderate;
-    const realNest = mod.nestEgg / Math.pow(1 + v.inf/100, yrs);
+    const realNest = mod.nestEgg / Math.pow(1 + v.inf/100, v.ret - v.age);
+    const sel = afterTaxIncome(v, acct);
     el('sNest').textContent = money(mod.nestEgg);
     el('sNestReal').textContent = money(realNest) + ' in today\'s dollars';
-    el('sIncome').textContent = money(realNest * v.wd / 100 / 12);
+    el('sIncome').textContent = money(sel.income);
     el('sContrib').textContent = money(mod.total);
-    el('sGrowth').textContent = money(mod.nestEgg - mod.total) + ' from growth';
+    el('sGrowth').textContent = money(Math.max(0, mod.nestEgg - mod.total)) + ' from growth';
     el('sLasts').innerHTML = mod.lastsTo ? '<span class="warn">Age ' + mod.lastsTo + '</span>' : '<span class="ok">Age 100+</span>';
+    el('sLastsSub').textContent = v.crashOn ? 'moderate, with ' + v.crashDrop + '% crash at ' + v.crashAge : 'moderate scenario';
+
+    // Roth vs Traditional comparison
+    const t = afterTaxIncome(v, 'trad'), r = afterTaxIncome(v, 'roth');
+    el('tradIncome').textContent = money(t.income) + '/mo';
+    el('rothIncome').textContent = money(r.income) + '/mo';
+    el('tradDetail').textContent = 'Contribute ' + money(v.con) + '/mo pre-tax · ' + v.taxRet + '% tax on withdrawals';
+    el('rothDetail').textContent = 'Contribute ' + money(v.con * (1 - v.taxNow/100)) + '/mo after tax · tax-free withdrawals';
+    const rothWins = r.income > t.income + 1, tradWins = t.income > r.income + 1;
+    el('boxTrad').classList.toggle('winner', tradWins); el('badgeTrad').style.display = tradWins ? '' : 'none';
+    el('boxRoth').classList.toggle('winner', rothWins); el('badgeRoth').style.display = rothWins ? '' : 'none';
+    el('verdict').innerHTML = rothWins
+      ? '<strong>Roth wins</strong> by ' + money(r.income - t.income) + '/mo because your tax rate in retirement (' + v.taxRet + '%) is higher than today (' + v.taxNow + '%). Pay the tax now while it is cheaper.'
+      : tradWins
+      ? '<strong>Traditional 401(k) wins</strong> by ' + money(t.income - r.income) + '/mo because your tax rate today (' + v.taxNow + '%) is higher than in retirement (' + v.taxRet + '%). Take the deduction now.'
+      : '<strong>It\'s a tie.</strong> With the same tax rate now and later, both accounts give the same after-tax income.';
 
     const goal = parseFloat(el('goal').value) || 0;
-    if (mod.nestEgg >= goal) {
-      el('goalAnswer').innerHTML = '<span class="ok">On track. You are projected to beat it by ' + money(mod.nestEgg - goal) + '.</span>';
-    } else {
-      el('goalAnswer').innerHTML = '<span class="warn">You need about ' + money(solveContribution(v, goal)) + '/mo (moderate).</span>';
-    }
+    el('goalAnswer').innerHTML = mod.nestEgg >= goal
+      ? '<span class="ok">On track. You are projected to beat it by ' + money(mod.nestEgg - goal) + '.</span>'
+      : '<span class="warn">You need about ' + money(solveContribution(v, goal)) + '/mo of paycheck (moderate).</span>';
 
     const datasets = Object.keys(results).map(name => ({
       label: name + ' (' + Math.round(RATES[name]*100) + '%)',
       data: results[name].points.map((p, i) => deflate(p, results[name].ages[i])),
       borderColor: COLORS[name],
-      backgroundColor: COLORS[name] + '22',
+      backgroundColor: COLORS[name] + '33',
       fill: name === 'Moderate',
       tension: .25, pointRadius: 0, borderWidth: name === 'Moderate' ? 3 : 2
     }));
@@ -213,11 +301,15 @@
   }
 
   ids.forEach(id => el(id).addEventListener('input', () => {
-    document.querySelectorAll('.presets button').forEach(b => b.classList.remove('active'));
+    if (!id.startsWith('crash')) document.querySelectorAll('.presets button').forEach(b => b.classList.remove('active'));
     update();
   }));
-  el('real').addEventListener('change', update);
-  el('goal').addEventListener('input', update);
+  ['real','crashOn','goal'].forEach(id => el(id).addEventListener('input', update));
+  document.querySelectorAll('#acctSeg button').forEach(btn => btn.addEventListener('click', () => {
+    acct = btn.dataset.acct;
+    document.querySelectorAll('#acctSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    update();
+  }));
   document.querySelectorAll('.presets button').forEach(btn => btn.addEventListener('click', () => {
     const p = PRESETS[btn.dataset.preset];
     for (const k in p) el(k).value = p[k];
