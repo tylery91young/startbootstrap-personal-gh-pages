@@ -181,7 +181,7 @@
     }
 
     const datasets = Object.keys(results).map(name => ({
-      label: name + ' (' + RATES[name]*100 + '%)',
+      label: name + ' (' + Math.round(RATES[name]*100) + '%)',
       data: results[name].points.map((p, i) => deflate(p, results[name].ages[i])),
       borderColor: COLORS[name],
       backgroundColor: COLORS[name] + '22',
