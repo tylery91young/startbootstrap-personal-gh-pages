@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hockey | Tyler Young</title>
+    <link rel="stylesheet" href="css/scratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+
+    <div class="banner" id="top">
+        <h1>Why I Love Hockey</h1>
+        <p>Rinks, road trips and the Carolina Hurricanes</p>
+    </div>
+
+    <!-- On-page anchors -->
+    <div class="topnav">
+        <a href="index.html">Home</a>
+        <a href="app.html">Web App</a>
+        <a href="#basics">The Basics</a>
+        <a href="#start">Getting Started</a>
+        <a href="#video">Skills Video</a>
+        <a href="#data">Data</a>
+    </div>
+
+    <div class="container">
+
+        <div class="section two-column" id="basics">
+            <div>
+                <h2>The Basics</h2>
+                <p>I have played hockey most of my life and competed in the USA Hockey National Championship tournament. Hockey is fast, physical and strategic: six players a side, three 20-minute periods, and constant line changes about every 45 seconds.</p>
+                <p>I root for the Carolina Hurricanes, and the St. Louis Blues are my second team.</p>
+            </div>
+            <div>
+                <img class="rink-img" src="images/rink.svg" alt="Diagram of a hockey rink showing blue lines, red line and faceoff circles">
+            </div>
+        </div>
+
+        <div class="section" id="start">
+            <h2>How to Get Started Playing</h2>
+            <ol>
+                <li>Learn to skate
+                    <ul>
+                        <li>Take a public skate session or a learn-to-skate class</li>
+                        <li>Practice stopping before you practice speed</li>
+                    </ul>
+                </li>
+                <li>Get the right gear
+                    <ul>
+                        <li>Helmet with a cage, gloves, shin guards and pants</li>
+                        <li>Skates that fit snugly (buy used to save money)</li>
+                    </ul>
+                </li>
+                <li>Join a beginner or adult rec league</li>
+                <li>Watch games to learn positioning</li>
+            </ol>
+        </div>
+
+        <div class="section" id="video">
+            <h2>Skills Video: Quick Starts</h2>
+            <p>The first few strides decide who wins the race to the puck. This video breaks down a proper forward quick start.</p>
+            <div class="video-box">
+                <iframe src="https://www.youtube.com/embed/gkY3WM3vgRs" title="Hockey quick start skating technique" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="section" id="data">
+            <h2>NHL Attendance Data</h2>
+            <p>An interactive Tableau dashboard of attendance across NHL teams. Hover and click to explore.</p>
+            <tableau-viz id="tableauViz" src="https://public.tableau.com/views/NHLAttendanceMakeovermonday/Dashboard1" toolbar="bottom" hide-tabs width="100%" height="700px"></tableau-viz>
+        </div>
+
+        <div class="section">
+            <h2>More of My Work</h2>
+            <p>See my <a href="index.html">professional site</a>, my <a href="resume.html">resume</a>, or try my <a href="app.html">Retirement Wealth Planner web app</a>.</p>
+            <p><a href="#top">Back to top &uarr;</a></p>
+        </div>
+
+    </div>
+
+    <div class="footer">Built from scratch by Tyler Young, 2026</div>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retirement Wealth Planner | Tyler Young</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #0f1f38;
+    --gold: #c9a227;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --muted: #5d6b82;
+    --cons: #6b8fbf;
+    --mod: #0f1f38;
+    --agg: #c9a227;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--navy); }
+  header { background: var(--navy); color: #fff; padding: 22px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  header h1 { margin: 0; font-size: 1.5em; }
+  header h1 span { color: var(--gold); }
+  header nav a { color: #fff; margin-left: 18px; text-decoration: none; font-weight: 600; }
+  header nav a:hover { color: var(--gold); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 340px 1fr; gap: 24px; }
+  .card { background: var(--card); border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(15,31,56,.08); }
+  h2 { margin-top: 0; font-size: 1.1em; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .presets button { flex: 1; border: 1px solid var(--navy); background: #fff; color: var(--navy); padding: 8px 6px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: .85em; }
+  .presets button:hover, .presets button.active { background: var(--navy); color: #fff; }
+  .field { margin-bottom: 16px; }
+  .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: .92em; margin-bottom: 6px; }
+  .field label output { color: var(--gold); font-weight: 700; }
+  input[type=range] { width: 100%; accent-color: var(--navy); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .stat { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 4px 16px rgba(15,31,56,.08); border-top: 4px solid var(--gold); }
+  .stat .label { font-size: .78em; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .stat .value { font-size: 1.45em; font-weight: 700; margin-top: 4px; }
+  .stat .sub { font-size: .8em; color: var(--muted); }
+  .toggle { display: flex; align-items: center; gap: 8px; font-size: .9em; color: var(--muted); margin-bottom: 10px; }
+  .chart-box { position: relative; height: 380px; }
+  .goal { margin-top: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .goal input { padding: 8px; border: 1px solid #c8d0dc; border-radius: 8px; width: 160px; font-size: 1em; }
+  .goal .answer { font-weight: 700; }
+  .ok { color: #1f8a4c; } .warn { color: #b3261e; }
+  .note { font-size: .78em; color: var(--muted); margin-top: 14px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Retirement <span>Wealth Planner</span></h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="scratch.html">Hockey Page</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <!-- Inputs -->
+  <div class="card">
+    <h2>Client Profile</h2>
+    <div class="presets">
+      <button data-preset="grad">Recent Grad</button>
+      <button data-preset="mid">Mid-Career</button>
+      <button data-preset="late">Late Starter</button>
+    </div>
+    <div class="field"><label>Current age <output id="ageOut"></output></label><input type="range" id="age" min="18" max="70" value="22"></div>
+    <div class="field"><label>Retirement age <output id="retOut"></output></label><input type="range" id="ret" min="45" max="75" value="65"></div>
+    <div class="field"><label>Current savings <output id="savOut"></output></label><input type="range" id="sav" min="0" max="2000000" step="5000" value="10000"></div>
+    <div class="field"><label>Monthly contribution <output id="conOut"></output></label><input type="range" id="con" min="0" max="10000" step="50" value="500"></div>
+    <div class="field"><label>Annual raise in contributions <output id="raiseOut"></output></label><input type="range" id="raise" min="0" max="6" step="0.5" value="2"></div>
+    <div class="field"><label>Inflation <output id="infOut"></output></label><input type="range" id="inf" min="0" max="6" step="0.25" value="2.5"></div>
+    <div class="field"><label>Withdrawal rate in retirement <output id="wdOut"></output></label><input type="range" id="wd" min="2" max="7" step="0.25" value="4"></div>
+  </div>
+
+  <!-- Results -->
+  <div>
+    <div class="stats">
+      <div class="stat"><div class="label">Nest egg (moderate)</div><div class="value" id="sNest">–</div><div class="sub" id="sNestReal"></div></div>
+      <div class="stat"><div class="label">Monthly retirement income</div><div class="value" id="sIncome">–</div><div class="sub">in today's dollars</div></div>
+      <div class="stat"><div class="label">Total you contribute</div><div class="value" id="sContrib">–</div><div class="sub" id="sGrowth"></div></div>
+      <div class="stat"><div class="label">Money lasts until</div><div class="value" id="sLasts">–</div><div class="sub">moderate scenario</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Projected Portfolio Value</h2>
+      <div class="toggle"><input type="checkbox" id="real"><label for="real">Show in today's dollars (inflation-adjusted)</label></div>
+      <div class="chart-box"><canvas id="chart"></canvas></div>
+
+      <div class="goal">
+        <strong>Goal:</strong> I want
+        <input type="number" id="goal" value="2000000" step="100000">
+        at retirement.
+        <span class="answer" id="goalAnswer"></span>
+      </div>
+      <p class="note">Scenarios: conservative 5%, moderate 7%, aggressive 9% average annual return. Projections are illustrative only and are not investment advice.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const RATES = { Conservative: 0.05, Moderate: 0.07, Aggressive: 0.09 };
+  const COLORS = { Conservative: '#6b8fbf', Moderate: '#0f1f38', Aggressive: '#c9a227' };
+  const PRESETS = {
+    grad: { age: 22, ret: 65, sav: 5000,   con: 400,  raise: 3 },
+    mid:  { age: 38, ret: 65, sav: 250000, con: 1500, raise: 2 },
+    late: { age: 50, ret: 67, sav: 120000, con: 2500, raise: 1 }
+  };
+  const ids = ['age','ret','sav','con','raise','inf','wd'];
+  const el = id => document.getElementById(id);
+  const money = n => n >= 1e6 ? '$' + (n/1e6).toFixed(2) + 'M' : '$' + Math.round(n).toLocaleString();
+
+  function inputs() {
+    const v = {};
+    ids.forEach(id => v[id] = parseFloat(el(id).value));
+    if (v.ret <= v.age) v.ret = v.age + 1;
+    return v;
+  }
+
+  // Grow savings month by month until retirement, then draw down to age 100
+  function project(v, rate) {
+    const r = rate / 12, wdRate = v.wd / 100;
+    let bal = v.sav, contrib = v.con, total = v.sav;
+    const points = [], ages = [];
+    let nestEgg = 0, withdrawal = 0, lastsTo = null;
+    for (let age = v.age; age <= 100; age++) {
+      points.push(bal); ages.push(age);
+      if (age === v.ret) { nestEgg = bal; withdrawal = bal * wdRate / 12; }
+      for (let m = 0; m < 12; m++) {
+        if (age < v.ret) { bal = bal * (1 + r) + contrib; total += contrib; }
+        else { bal = bal * (1 + r) - withdrawal; }
+      }
+      if (age < v.ret) contrib *= 1 + v.raise / 100;
+      else withdrawal *= 1 + v.inf / 100; // income keeps pace with inflation
+      if (bal <= 0 && lastsTo === null) { lastsTo = age + 1; bal = 0; }
+    }
+    return { points, ages, nestEgg, total, lastsTo };
+  }
+
+  // Monthly contribution needed to hit a goal (binary search)
+  function solveContribution(v, goal) {
+    let lo = 0, hi = 100000;
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      const p = project({ ...v, con: mid }, RATES.Moderate);
+      p.nestEgg < goal ? lo = mid : hi = mid;
+    }
+    return hi;
+  }
+
+  let chart;
+  function update() {
+    const v = inputs();
+    el('ageOut').value = v.age; el('retOut').value = v.ret;
+    el('savOut').value = money(v.sav); el('conOut').value = money(v.con) + '/mo';
+    el('raiseOut').value = v.raise + '%'; el('infOut').value = v.inf + '%'; el('wdOut').value = v.wd + '%';
+
+    const real = el('real').checked;
+    const deflate = (val, age) => real ? val / Math.pow(1 + v.inf/100, age - v.age) : val;
+    const yrs = v.ret - v.age;
+    const results = {};
+    for (const name in RATES) results[name] = project(v, RATES[name]);
+
+    const mod = results.Moderate;
+    const realNest = mod.nestEgg / Math.pow(1 + v.inf/100, yrs);
+    el('sNest').textContent = money(mod.nestEgg);
+    el('sNestReal').textContent = money(realNest) + ' in today\'s dollars';
+    el('sIncome').textContent = money(realNest * v.wd / 100 / 12);
+    el('sContrib').textContent = money(mod.total);
+    el('sGrowth').textContent = money(mod.nestEgg - mod.total) + ' from growth';
+    el('sLasts').innerHTML = mod.lastsTo ? '<span class="warn">Age ' + mod.lastsTo + '</span>' : '<span class="ok">Age 100+</span>';
+
+    const goal = parseFloat(el('goal').value) || 0;
+    if (mod.nestEgg >= goal) {
+      el('goalAnswer').innerHTML = '<span class="ok">On track. You are projected to beat it by ' + money(mod.nestEgg - goal) + '.</span>';
+    } else {
+      el('goalAnswer').innerHTML = '<span class="warn">You need about ' + money(solveContribution(v, goal)) + '/mo (moderate).</span>';
+    }
+
+    const datasets = Object.keys(results).map(name => ({
+      label: name + ' (' + RATES[name]*100 + '%)',
+      data: results[name].points.map((p, i) => deflate(p, results[name].ages[i])),
+      borderColor: COLORS[name],
+      backgroundColor: COLORS[name] + '22',
+      fill: name === 'Moderate',
+      tension: .25, pointRadius: 0, borderWidth: name === 'Moderate' ? 3 : 2
+    }));
+
+    if (!chart) {
+      chart = new Chart(el('chart'), {
+        type: 'line',
+        data: { labels: mod.ages, datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            tooltip: { callbacks: { title: c => 'Age ' + c[0].label, label: c => c.dataset.label + ': ' + money(c.raw) } }
+          },
+          scales: {
+            x: { title: { display: true, text: 'Age' } },
+            y: { ticks: { callback: val => money(val) } }
+          }
+        }
+      });
+    } else {
+      chart.data.labels = mod.ages;
+      chart.data.datasets = datasets;
+      chart.update('none');
+    }
+  }
+
+  ids.forEach(id => el(id).addEventListener('input', () => {
+    document.querySelectorAll('.presets button').forEach(b => b.classList.remove('active'));
+    update();
+  }));
+  el('real').addEventListener('change', update);
+  el('goal').addEventListener('input', update);
+  document.querySelectorAll('.presets button').forEach(btn => btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    for (const k in p) el(k).value = p[k];
+    document.querySelectorAll('.presets button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    update();
+  }));
+  update();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Diagram of a hockey rink">
+  <rect x="5" y="5" width="590" height="250" rx="90" fill="#f4f8fb" stroke="#1b2a41" stroke-width="6"/>
+  <line x1="40" y1="5" x2="40" y2="255" stroke="#c8102e" stroke-width="3"/>
+  <line x1="560" y1="5" x2="560" y2="255" stroke="#c8102e" stroke-width="3"/>
+  <line x1="200" y1="5" x2="200" y2="255" stroke="#1d4ed8" stroke-width="8"/>
+  <line x1="400" y1="5" x2="400" y2="255" stroke="#1d4ed8" stroke-width="8"/>
+  <line x1="300" y1="5" x2="300" y2="255" stroke="#c8102e" stroke-width="8"/>
+  <circle cx="300" cy="130" r="45" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="300" cy="130" r="5" fill="#1d4ed8"/>
+  <circle cx="110" cy="70" r="35" fill="none" stroke="#c8102e" stroke-width="3"/>
+  <circle cx="110" cy="190" r="35" fill="none" stroke="#c8102e" stroke-width="3"/>
+  <circle cx="490" cy="70" r="35" fill="none" stroke="#c8102e" stroke-width="3"/>
+  <circle cx="490" cy="190" r="35" fill="none" stroke="#c8102e" stroke-width="3"/>
+  <circle cx="110" cy="70" r="5" fill="#c8102e"/><circle cx="110" cy="190" r="5" fill="#c8102e"/>
+  <circle cx="490" cy="70" r="5" fill="#c8102e"/><circle cx="490" cy="190" r="5" fill="#c8102e"/>
+  <path d="M40 112 a18 18 0 0 1 0 36" fill="#bfe3ff" stroke="#c8102e" stroke-width="2"/>
+  <path d="M560 112 a18 18 0 0 0 0 36" fill="#bfe3ff" stroke="#c8102e" stroke-width="2"/>
+  <rect x="26" y="118" width="14" height="24" fill="none" stroke="#1b2a41" stroke-width="3"/>
+  <rect x="560" y="118" width="14" height="24" fill="none" stroke="#1b2a41" stroke-width="3"/>
+</svg>
